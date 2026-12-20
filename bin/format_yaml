@@ -1,3 +1,16 @@
 #!/usr/bin/env bash
 
-prettier --write $@
+for FILE in $@;do
+    filename="$(basename $FILE)"
+    if [[ $FILE =~ \.yaml$ ]] || [[ $FILE =~ \.yml$ ]];then
+        echo "Formatting : ${filename}"
+        # prettier --write "${FILE}"
+        prettier --write --list-different --ignore-unknown ${FILE}
+        end_of_file_fixer.py "${FILE}"
+        trailing_whitespace_fixer.py "${FILE}"
+    else
+        echo "Skipping : ${filename} is NOT a yaml file"
+    fi
+done
+
+

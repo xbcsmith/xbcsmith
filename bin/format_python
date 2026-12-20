@@ -1,5 +1,14 @@
-#!/bin/bash
-isort --atomic ""
-black --line-length=120 ""
-flake8 --max-line-length=120 ""
+#!/usr/bin/env bash
 
+for FILE in $@;do
+    filename="$(basename $FILE)"
+    if [[ $FILE =~ \.py$ ]];then
+        echo "Formatting : ${filename}"
+        ruff format "${FILE}"
+        ruff check --fix "${FILE}"
+        end_of_file_fixer.py "${FILE}"
+        trailing_whitespace_fixer.py "${FILE}"
+    else
+        echo "Skipping : ${filename} is NOT a python file"
+    fi
+done
